@@ -49,7 +49,8 @@ fi
 # mirrors the securityContext / volumeMounts in deploy/templates/kube.yml.j2
 podman run --rm \
     --read-only \
-    --user 0:0 \
+    --userns keep-id:uid=1654 \
+    --user 1654:0 \
     --env NGINX_ENTRYPOINT_QUIET_LOGS=1 \
     --volume "${WORK}/conf:/etc/nginx/maw:ro,Z" \
     --volume "${WORK}/certs:/certs:ro,Z" \

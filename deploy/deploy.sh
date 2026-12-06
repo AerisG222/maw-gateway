@@ -61,7 +61,7 @@ MAW_ENV=$(get_maw_env)
 #--connection-password-file ~/maw-www/staging/ansible/connection-password-file \
 
 ansible-playbook \
-    --become-password-file "~/maw-media/${MAW_ENV}/ansible/become-password-file" \
+    --become-password-file "~/maw-gateway/${MAW_ENV}/ansible/become-password-file" \
     --inventory "inventories/${MAW_ENV}.yml" \
     --extra-vars "@~/maw-gateway/${MAW_ENV}/ansible/vars.yml" \
     --extra-vars "mawenv=${MAW_ENV}" \

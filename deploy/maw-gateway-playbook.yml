@@ -1,4 +1,4 @@
-# narrowly focused ansible deployment playbook for www.mikeandwan.us
+# narrowly focused ansible deployment playbook for the mikeandwan.us gateway (maw-gateway)
 ---
 - name: Configure Service Account
   hosts: webservers
@@ -12,7 +12,7 @@
         update_password: always
         state: present
 
-    # fedora creates a unique subuid range automatically, so need to do this via usermod here
+    # fedora creates a unique subuid range automatically, so no need to do this via usermod here
 
     - name: Enable Linger for Service Account
       ansible.builtin.command:

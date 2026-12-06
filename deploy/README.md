@@ -4,12 +4,17 @@ To deploy the application, an ansible playbook is provided to easily deploy this
 one or more nodes. It makes a couple of key assumptions:
 
 1. Remote OS is Linux and has SSH running that can be accessed from the machine where the scripts run.
-2. This playbook only focuses on getting this application running in a podman pod, and is expected that a different deployment will be made to serve as the reverse proxy (i.e. maw-gateway).
+2. This playbook only runs the gateway (a podman pod, managed as a user-scoped quadlet under a
+   service account) plus its certbot renewal timer. The apps it proxies to (www, media, photos)
+   are deployed separately and reached via `host.containers.internal`.
 3. Trying to keep this simple for now - I went crazy building out an advanced playbook last time, but there are so many steps and I don't need to run often, so I rather not run it and don't want to revamp it for the new solution.
-4. Once deployed, you currently will still need to run the following steps manually:
-    1. run the db deploy steps (src/db-postgres/deploy.sh) to create the db
-    2. run the apply-migration step to load data from legacy database (/tools/legacy_db_migration)
-    3. set the password for the svc_maw_www db role
+4. Inputs come from the control node, under `~/maw-gateway/<env>/`:
+    1. `ansible/vars.yml` - extra vars passed to the playbook
+    2. `certs/dhparam2048.pem`, plus for staging the `maw-*.crt` / `maw-*.key` / `maw-ca.crt`
+       files (prod certificates come from certbot instead; the playbook generates
+       `scripts/certbot-init.sh` on the host for the initial issuance)
+
+Run `./deploy.sh` from this directory; it prompts for the environment.
 
 ## nginx Configuration
 
@@ -25,6 +30,8 @@ To check config changes before deploying, run `./validate-config.sh [staging | p
 the root of the repo.
 
 ## Control Node Setup
+
+`./prepare-control-env.sh` performs steps 3-6 below in one go.
 
 1. Make sure python/pip are installed
 2. `cd deploy/` within project
