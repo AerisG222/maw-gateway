@@ -163,6 +163,10 @@
         quadlet_file_mode: '0640'
         quadlet_options:
           - "AutoUpdate=registry"
+          # the default network hands every connection over from an address of its own
+          # (10.89.0.x), so the logs, X-Forwarded-For and anything done per visitor see one
+          # visitor. pasta keeps the address they came from
+          - "Network=pasta"
           - |
 
             [Unit]
